@@ -1,0 +1,23 @@
+<div class="dashboard-container">
+<table mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="poster_path">
+<th mat-header-cell *matHeaderCellDef>Poster</th>
+<td mat-cell *matCellDef="let movie"><img class="posterImg" [src]="'https://image.tmdb.org/t/p/w200'+ movie.poster_path" [alt]="movie.title"></td>
+    </ng-container>
+    <ng-container matColumnDef="title">
+<th mat-header-cell *matHeaderCellDef>title</th>
+<td mat-cell *matCellDef="let movie">{{movie.title}}</td>
+    </ng-container>
+    <ng-container matColumnDef="release_date">
+<th mat-header-cell *matHeaderCellDef>release_date</th>
+<td mat-cell *matCellDef="let movie">{{movie.release_date}}</td>
+    </ng-container>
+    <ng-container matColumnDef="vote_average">
+<th mat-header-cell *matHeaderCellDef>vote_average</th>
+<td mat-cell *matCellDef="let movie">{{movie.vote_average}}</td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns:displayColumns" (click)="navigateToMovie(row)"></tr>
+</table>
+<mat-paginator [length]="totalMoviesCount" [pageSizeOptions]="[20,50]" (page)="onPageChange($event)"></mat-paginator>
+</div>

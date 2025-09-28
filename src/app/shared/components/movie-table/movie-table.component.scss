@@ -1,0 +1,41 @@
+
+
+.dashboard-container{
+    background-color: black;
+    width:90%;
+    margin:0 auto;
+    
+    table{
+        width:100%;
+        background-color: black;
+
+       th, td{
+            color:#fff;
+        }
+       th {
+           font-size: 18px;
+        }
+        tr{
+            font-size:16px;
+            &:hover{
+                cursor: pointer;
+                background-color: #333;
+            }
+        }
+        .posterImg{
+            width:70px;
+            height:auto;
+            border-radius: 5px;
+        }
+    }
+    .mat-paginator{
+        display: block;
+        background-color: black;
+        color: #fff;
+    }
+     ::ng-deep .mat-select-value{
+            color: #fff;
+        }
+
+    }
+

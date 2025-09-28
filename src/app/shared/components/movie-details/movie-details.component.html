@@ -1,0 +1,25 @@
+<div class="details-container">
+<div *ngIf="movieDetails">
+  <h2>{{ movieDetails.title }}</h2>
+  <img [src]="'https://image.tmdb.org/t/p/w200' + movieDetails.poster_path" 
+       [alt]="movieDetails.title" />
+
+  <p><strong>Release Date:</strong> {{ movieDetails.release_date }}</p>
+  <p><strong>Overview:</strong> {{ movieDetails.overview }}</p>
+</div>
+<div *ngIf="movieCredits">
+  <h3>Top Cast</h3>
+  <ul>
+    <li *ngFor="let actor of movieCredits.cast">
+      {{ actor.name }} as <em>{{ actor.character }}</em>
+    </li>
+  </ul>
+</div>
+<div *ngIf="movieVideos?.results?.length">
+  <h3>Trailer</h3>
+  <a [href]="'https://www.youtube.com/watch?v=' + movieVideos.results[0].key" target="_blank">
+    Watch Trailer
+  </a>
+</div>
+</div>
+
